@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Lucifer server setups</title>
-<meta name="claude:search" content="Portfolio website for a freelance Minecraft server developer called Lucifer. Visitors read about SMP, Lifesteal, crossplay network and plugin configuration services, build a short project brief, and copy the Discord or email contact. Deep crimson page with a glowing block-built floating island.">
+<title>Lucifer custom setups</title>
+<meta name="claude:search" content="Portfolio website for a freelance Minecraft server developer called Lucifer. Visitors read about custom server setups, custom plugins, crossplay networks and server fixes, build a short project brief, and copy the Discord or email contact. Deep crimson page with a glowing block-built floating island.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap">
 <style>
@@ -31,21 +31,22 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offs
 <header class="hero"><div class="in">
 <nav><b>Lucifer</b><a href="#services">Services</a><a href="#demo">Test server</a><a href="#brief">Get a quote</a></nav>
 <div class="top"><div>
-<h1>Minecraft servers, set up and ready for players</h1>
-<p>I build SMP, Lifesteal and Survival servers, connect Java and Bedrock players, and configure the plugins that hold it all together.</p>
+<h1>Custom Minecraft setups and plugins</h1>
+<p>Tell me the server you have in mind. I build the setup around it, make plugins for the features you cannot find, and connect Java and Bedrock players.</p>
 <a class="btn" href="#brief">Plan your server</a></div>
 <svg id="isle" viewBox="0 0 640 540" role="img" aria-label="A floating island made of blocks, with a stone keep, teal trees and lava pouring off the edge"></svg>
 </div></div></header>
 
 <style>
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;margin-top:36px}
 .svc p{margin:10px 0 14px;color:var(--soft)}
 .svc ul{margin:0;padding:0;list-style:none}.svc li{padding:9px 0 9px 24px;position:relative}
 .svc li::before{content:"";position:absolute;left:0;top:17px;width:11px;height:11px;background:var(--lava)}
-@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="services"><div class="in"><h2>What I can build for you</h2><div class="svc">
-<div><h3>SMP, Lifesteal and Survival</h3><p>A complete server around the game mode you want to run.</p><ul><li>Spawn protection and land claims</li><li>Homes, teleports and economy</li><li>Heart stealing and crafting rules</li><li>Crates, shops and menus</li></ul></div>
+<div><h3>Custom server setups</h3><p>SMP, Lifesteal, Survival or your own game mode, built from your idea.</p><ul><li>Your own rules, items and progression</li><li>Menus, crates and shops in your style</li><li>Economy, homes and land claims</li><li>Balanced for the players you expect</li></ul></div>
+<div><h3>Custom plugins</h3><p>When no ready-made plugin does what your server needs.</p><ul><li>New commands, menus and game features</li><li>Events, rewards and player stats</li><li>Settings you can change in a config file</li><li>Made to work with the plugins you already run</li></ul></div>
 <div><h3>Networks and crossplay</h3><p>Several servers behind one address, open to both editions.</p><ul><li>Lobby and game servers linked by proxy</li><li>Java and Bedrock on the same server</li><li>Shared ranks across servers</li><li>Moving between servers in game</li></ul></div>
 <div><h3>Plugins, ranks and lag</h3><p>For a server that already exists and needs to work better.</p><ul><li>Plugin setup and conflict fixes</li><li>Ranks, prefixes and permissions</li><li>Lag diagnosis and tuning</li><li>Config and message clean-up</li></ul></div>
 </div></div></section>
@@ -85,9 +86,9 @@ fieldset{border:0;padding:0;margin:0 0 24px}legend,.lab{font-weight:600;padding:
 </style>
 <section class="band" id="brief"><div class="in"><h2>Plan your server</h2><p style="margin-top:12px;color:var(--soft)">Pick what you need, copy the message and send it to me on Discord.</p>
 <div class="form"><div>
-<fieldset><legend>Server type</legend><div class="opts" id="types"></div></fieldset>
+<fieldset><legend>What you need</legend><div class="opts" id="types"></div></fieldset>
 <fieldset><legend>Features</legend><div class="opts" id="feats"></div></fieldset>
-<label class="lab" for="note">Anything else</label><textarea id="note" placeholder="Version, budget, deadline, hosting"></textarea></div>
+<label class="lab" for="note">Anything else</label><textarea id="note" placeholder="Your idea, version, budget, deadline"></textarea></div>
 <div class="out"><h3>Your message</h3><div id="msg"></div><button class="btn" id="c2">Copy message</button></div></div></div></section>
 
 <style>
@@ -125,12 +126,12 @@ for(const[x,y,z,c]of B){const X=320+(x-y)*W,Y=190+(x+y)*H-z*V,k=C[c];
  if(!has.has([x+1,y,z].join()))s+=poly([[X+W,Y+H],[X,Y+2*H],[X,Y+2*H+V],[X+W,Y+H+V]],k[2])}
 $('isle').innerHTML=s;
 // brief
-const T=['SMP','Lifesteal','Survival','Network','Fix my existing server'],F=['Java + Bedrock crossplay','Ranks and permissions','Economy and shops','Crates','Land claims','Custom menus','Lag fix'];
+const T=['SMP','Lifesteal','Survival','Network','Custom game mode','Custom plugin','Fix my existing server'],Q={'Custom game mode':'I want a Minecraft server with a custom game mode.','Custom plugin':'I need a custom plugin for my Minecraft server.','Fix my existing server':'I need help with my existing Minecraft server.'},F=['Java + Bedrock crossplay','Ranks and permissions','Economy and shops','Crates','Land claims','Custom menus','Lag fix'];
 $('types').innerHTML=T.map((t,i)=>`<label><input type="radio" name="type" id="t${i}" value="${t}"${i===1?' checked':''}><span>${t}</span></label>`).join('');
 $('feats').innerHTML=F.map((t,i)=>`<label><input type="checkbox" id="f${i}" value="${t}"${i<2?' checked':''}><span>${t}</span></label>`).join('');
 const boxes=[...document.querySelectorAll('#brief input')];
 const draw=()=>{const t=boxes.find(b=>b.type==='radio'&&b.checked).value,f=boxes.filter(b=>b.type==='checkbox'&&b.checked).map(b=>b.value),n=$('note').value.trim();
- $('msg').textContent=`Hi Lucifer! ${t===T[4]?'I need help with my existing Minecraft server.':`I want a ${t} Minecraft server.`}${f.length?`\n\nFeatures: ${f.join(', ')}`:''}${n?`\n\nDetails: ${n}`:''}\n\nCan you send me a quote?`};
+ $('msg').textContent=`Hi Lucifer! ${Q[t]||`I want a ${t} Minecraft server.`}${f.length?`\n\nFeatures: ${f.join(', ')}`:''}${n?`\n\nDetails: ${n}`:''}\n\nCan you send me a quote?`};
 $('brief').addEventListener('input',draw);
 const state=()=>({on:boxes.filter(b=>b.checked).map(b=>b.id),n:$('note').value});
 const start=d=>{if(d&&Array.isArray(d.on)){boxes.forEach(b=>b.checked=d.on.includes(b.id));if(!boxes.some(b=>b.type==='radio'&&b.checked))$('t1').checked=true;$('note').value=d.n||''}draw()};
