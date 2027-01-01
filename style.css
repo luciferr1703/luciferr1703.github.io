@@ -33,6 +33,7 @@ main a,main button,main form,.ticket,.board,.table{pointer-events:auto}
 .top{position:fixed;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);pointer-events:none;transition:transform .3s var(--out)}
 .writing .top:not(:focus-within){transform:translateY(-110%)}
 .top a{pointer-events:auto}
+.acts{display:flex;gap:14px;align-items:center}.acts .termslink{min-height:46px}
 .name{font-size:32px;line-height:1;padding:7px 14px 8px;border-radius:4px;background:var(--steel);box-shadow:inset 0 1px #ffffff2e;color:var(--yellow);text-decoration:none}
 
 /* Every stop is pinned for a while, with open track between stops so the ride can be seen */
@@ -118,7 +119,7 @@ textarea{display:block;width:100%;padding:12px 14px;border:3px solid var(--ink);
 
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px;margin-top:22px}
 .who p{font-size:20px;margin-top:4px;overflow-wrap:anywhere}.who .btn{margin-top:12px}
-footer{margin-top:22px;font-size:15px}footer p{max-width:none}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px;font-size:15px}footer p{flex:1 1 300px;max-width:none}
 
 /* The line: every stop, and the train on it */
 .line{position:fixed;z-index:7;inset:auto 0 0;height:var(--bar);background:linear-gradient(#22394a,#14242e 40%,#0e1b24);box-shadow:inset 0 1px #ffffff24,0 -10px 30px #0b1a2333;padding:0 var(--pad)}
@@ -149,10 +150,11 @@ footer{margin-top:22px;font-size:15px}footer p{max-width:none}
   #steps{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:14px}#steps li{padding:9px 14px 10px}#steps h3{font-size:26px}#steps p{font-size:16px;line-height:1.3;margin-top:2px}
   .desk{padding-inline:14px}.wrap{grid-template-columns:minmax(0,1fr)}.ticket{position:relative;top:auto}#msg{max-height:none}
   .who{grid-template-columns:minmax(0,1fr);gap:14px}.who>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}.who h3{font-size:24px}.who p{font-size:17px;margin:0;grid-column:1}.who .btn{margin:0;grid-column:2;grid-row:1/3;min-height:46px}.who div:last-child p{grid-column:1/-1}
-  .end .board>h2{font-size:44px}footer{margin-top:14px;font-size:14px;line-height:1.4}
+  .end .board>h2{font-size:40px}footer{gap:10px;margin-top:12px;font-size:14px;line-height:1.35}.acts .termslink{display:none}
   .line{padding:0 6px}.track a{font-size:0;padding-bottom:5px;white-space:nowrap}.track a[aria-current]{font-size:14px}.track a::before{top:16px}.track::before{top:22px}#here{top:3px}#here svg{width:32px;margin-left:-16px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
 }
+@media(max-width:400px){.who p{font-size:16px}.who .btn{padding-inline:12px}}
