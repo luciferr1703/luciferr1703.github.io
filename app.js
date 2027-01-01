@@ -15,13 +15,13 @@ const links = sections.map(s => { const a = el('a', s.dataset.label); a.href = '
 const train = document.querySelector('#here svg');
 
 /* ---- scroll position to track position: [on arrival, on departure] in blocks ---- */
-const AT = {start: [4, 9], servers: [71, 77], plugins: [155, 159], networks: [228, 241], fixes: [297, 301], process: [347, 419], quote: [452, 459], contact: [474, 474]};
+const AT = {start: [4, 9], servers: [71, 77], plugins: [155, 159], networks: [228, 241], fixes: [297, 301], process: [347, 419], quote: [440, 445], work: [455, 460], contact: [474, 474]};
 let marks = [];
 const measure = () => { const vh = innerHeight; marks = sections.map(s => { const top = s.getBoundingClientRect().top + scrollY; return [top, Math.max(top, top + s.offsetHeight - vh)]; }); update(); };
 const layout = id => {
   const open = !active?.classList.contains('on') && id !== 'start';
   if (innerWidth <= 860) return open ? {x: .5, y: .46} : {x: .5, y: {start: .24, process: .2, contact: .17}[id] || .27};
-  return open ? {x: .5, y: .5} : {start: {x: .72, y: .52}, servers: {x: .68, y: .52}, plugins: {x: .3, y: .52}, networks: {x: .5, y: .34}, fixes: {x: .7, y: .5}, process: {x: .5, y: .32}, quote: {x: .6, y: .45}, contact: {x: .5, y: .27}}[id];
+  return open ? {x: .5, y: .5} : {start: {x: .72, y: .52}, work: {x: .3, y: .52}, servers: {x: .68, y: .52}, plugins: {x: .3, y: .52}, networks: {x: .5, y: .34}, fixes: {x: .7, y: .5}, process: {x: .5, y: .32}, quote: {x: .6, y: .45}, contact: {x: .5, y: .27}}[id];
 };
 const steps = all('#steps li');
 function update() {
@@ -87,6 +87,6 @@ const copy = async text => { // fall back to a hidden selection where the clipbo
   let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); back?.focus({preventScroll: true}); return ok;
 };
 all('[data-copy],#copymsg').forEach(b => { const was = b.textContent; let timer; b.addEventListener('click', async () => {
-  const ok = await copy(b.dataset.copy || $('msg').textContent); b.textContent = ok ? 'Copied' : 'Select the text to copy'; say(b.textContent); const s = document.querySelector('.stamp'); if (ok && b.id === 'copymsg') s.classList.add('hit');
+  const ok = await copy(b.dataset.copy || $('msg').textContent); b.textContent = ok ? 'Copied' : 'Copy by hand'; say(b.textContent); const s = document.querySelector('.stamp'); if (ok && b.id === 'copymsg') s.classList.add('hit');
   clearTimeout(timer); timer = setTimeout(() => { b.textContent = was; s.classList.remove('hit'); }, 2000);
 }); });

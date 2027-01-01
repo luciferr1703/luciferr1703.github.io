@@ -76,6 +76,10 @@ h1{--beat:28ms}
 .pick button[aria-pressed=true]{background:var(--steel);box-shadow:inset 0 1px #ffffff38;color:#fff}
 #modetext{min-height:4.4em}
 
+.job{display:flex;align-items:center;gap:clamp(18px,2vw,30px);margin-top:28px}
+.job img{display:block;width:clamp(116px,11vw,168px);height:auto;border-radius:6px;box-shadow:0 0 0 4px var(--ink),0 10px 24px #7a520059}
+.job p{font-size:clamp(24px,2.1vw,34px);font-weight:700;line-height:1.2;margin:2px 0 14px}
+
 .wide h2{max-width:none}
 #networks .wide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 56px;align-items:center}
 #networks .wide p{margin:0;max-width:60ch}
@@ -124,14 +128,14 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:2
 /* The line: every stop, and the train on it */
 .line{position:fixed;z-index:7;inset:auto 0 0;height:var(--bar);background:linear-gradient(#22394a,#14242e 40%,#0e1b24);box-shadow:inset 0 1px #ffffff24,0 -10px 30px #0b1a2333;padding:0 var(--pad)}
 .track{position:relative;display:flex;height:100%}
-.track::before{content:"";position:absolute;left:calc(100%/16);right:calc(100%/16);top:23px;height:5px;background:linear-gradient(90deg,var(--yellow),#ff9a3c) 0 0/calc(var(--go,0)*100%) 100% no-repeat #5b7280}
+.track::before{content:"";position:absolute;left:calc(100%/18);right:calc(100%/18);top:23px;height:5px;background:linear-gradient(90deg,var(--yellow),#ff9a3c) 0 0/calc(var(--go,0)*100%) 100% no-repeat #5b7280}
 .track a{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;color:#dbe5ea;font-size:16px;text-decoration:none}
 .track a::before{content:"";position:absolute;left:50%;top:17px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:var(--ink);border:4px solid #dbe5ea;transition:background-color .2s ease,border-color .2s ease}
 .track a[aria-current]{color:var(--yellow);font-weight:700}
 .track a[aria-current]::before{border-color:var(--yellow)}
 .track a:focus-visible{outline-color:var(--yellow);outline-offset:-3px;box-shadow:none}
 @media(hover:hover) and (pointer:fine){.track a:hover{color:#fff}.track a:hover::before{background:#5b7280}}
-#here{position:absolute;z-index:1;left:calc(100%/16);right:calc(100%/16);top:3px;height:0;pointer-events:none}
+#here{position:absolute;z-index:1;left:calc(100%/18);right:calc(100%/18);top:3px;height:0;pointer-events:none}
 #here svg{position:absolute;left:0;top:0;width:36px;margin-left:-18px;will-change:transform}
 
 @media(max-height:760px) and (min-width:861px){h1{font-size:clamp(68px,7.6vw,122px)}h2{font-size:clamp(44px,4.4vw,70px)}.board>p{font-size:18px}.table h2{font-size:42px}}
@@ -143,6 +147,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:2
   .pin,.pin.right{align-items:flex-end;padding:72px 14px calc(var(--bar) + 16px)}
   .pin .board,.pin .board.hero{width:100%}
   .board{padding:24px 22px}.board>p{font-size:17px;margin-top:12px}.board>.row,.board>.btn,.pick{margin-top:18px}.board .btn{padding-inline:16px}
+  .job{margin-top:18px}.job p{margin-bottom:10px}
   #networks .wide{grid-template-columns:minmax(0,1fr)}
   .hung::before,.hung::after{width:7px}
   #modetext{min-height:4.6em}

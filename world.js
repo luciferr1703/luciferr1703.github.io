@@ -123,6 +123,11 @@ export async function start(canvas, {calm = false, lay, d: first = 4, onGap = ()
   const lampRow = inst(14, unit, bright, false); for (let i = 0; i < 14; i++) { const a = i / 13 * 2.9 - 1.45; setI(lampRow, i, CRATE.x - Math.cos(a) * 6.6, CRATE.y + .35, -CRATE.d + Math.sin(a) * 6.6, .7); }
   const crateLight = new THREE.PointLight(0xffd070, 0, 26, 1.4); crateLight.position.set(CRATE.x + 1, CRATE.y + 6, -CRATE.d); S.add(crateLight);
 
+  /* finished work: a server's logo as a floating block beside the line */
+  const show = new THREE.Group(); { const d = 471; point(d, T1); const x = Math.round(T1.x - 6) + .5, y = ground(x, d); show.position.set(x, y, -d); S.add(show); P([[0, .5, 0, 4, 1, 4, '#8b9196'], [0, 2.25, 0, 2.6, 2.5, 2.6, '#a7adb1'], [0, 3.75, 0, 3.4, .5, 3.4, '#8b9196'], [0, 4.05, 0, 2.6, .12, 2.6, YEL, .6]], show); }
+  const logo = new THREE.TextureLoader().load('wafflewars.png', () => { dirty = true; }); logo.colorSpace = THREE.SRGBColorSpace; logo.anisotropy = 4;
+  const cube = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.2, 4.2), [.66, .66, .85, .5, 1, 1].map(k => flat(new THREE.MeshBasicMaterial({map: logo, color: C(0).setScalar(k)})))); cube.castShadow = true; show.add(cube);
+
   /* the missing piece of bridge */
   const gap = []; { const s = Math.floor(lineY(310) - .6); for (let d = GAP[0]; d < GAP[1]; d++) { const cx = Math.round(lineX(d)); for (let i = -2; i <= 2; i++) gap.push([cx + i + .5, s - .5, -d - .5, 1, 1, 1, rnd(d * 9 + i) < .4 ? '#a7adb1' : '#8b9196', 0]); for (let i = -1; i <= 1; i++) gap.push([cx + i * 2 + .5, s - 1.5, -d - .5, 1, 1, 1, '#5b6570', 0]); }
     for (let d = GAP[0]; d < GAP[1]; d += 1) { point(d + .5, T1); gap.push([T1.x, T1.y - .7, T1.z, 3.7, .7, 1, '#97918a', 1]); } for (let d = GAP[0] + .3; d < GAP[1]; d += 1.15) { point(d, T1); gap.push([T1.x, T1.y - .3, T1.z, 2.7, .2, .5, '#7a5233', 2]); } for (const q of [-.85, .85]) for (let d = GAP[0]; d < GAP[1]; d += 2) { point(d + 1, T1); gap.push([T1.x + q, T1.y - .1, T1.z, .22, .24, 2, '#c9d3da', 3]); } }
@@ -177,6 +182,7 @@ export async function start(canvas, {calm = false, lay, d: first = 4, onGap = ()
     birds.visible = (cd < 108 || (cd > 284 && cd < 425)); if (birds.visible) flock(t, d);
 
     // moving parts
+    show.visible = cd > 380; cube.scale.setScalar(Math.max(.001, 1 - sm(462, 470, d))); cube.position.y = 7.8 + (still ? 0 : Math.sin(t * 1.1) * .3); cube.rotation.y = still ? .5 : .5 + t * .45;
     for (const l of loops) for (const c of l.carts) { c.visible = cd > 180 && cd < 300; if (c.visible) along(l.f, c.userData.o + t * 5.5, c); }
     if (cd < 300 || !clouds.userData.set) { clouds.userData.set = 1; puffs.forEach((p, i) => setI(clouds, i, ((p.x + t * 1.1 + 130) % 260 + 260) % 260 - 130, p.y, p.z, p.w, p.h, p.l)); clouds.instanceMatrix.needsUpdate = true; }
     if (d < 130 || d > 425) { walk.forEach((w, i) => { let x, z, r; if (w.line) { const q = Math.abs(((w.z + w.v * t + 445) % 100 + 100) % 100 - 50); z = -445 - q; x = w.x; r = (((w.z + w.v * t + 445) % 100 + 100) % 100 < 50) === (w.v > 0) ? 0 : Math.PI; } else { const a = w.a + w.v * t; x = w.x + Math.cos(a) * w.r; z = w.z + Math.sin(a) * w.r; r = -a + (w.v > 0 ? 0 : Math.PI); } const y = w.y + Math.abs(Math.sin(t * 6 + i)) * .12; setI(folk, i * 4, x, y + .4, z, .5, .8, .35, 0, r); setI(folk, i * 4 + 1, x, y + 1.15, z, .75, .8, .42, 0, r); setI(folk, i * 4 + 2, x, y + 1.85, z, .62, .6, .6, 0, r); setI(folk, i * 4 + 3, x, y + 2.18, z, .68, .2, .66, 0, r); }); folk.instanceMatrix.needsUpdate = true; }
