@@ -1,144 +1,280 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Lucifer custom setups</title>
-<meta name="claude:search" content="Portfolio website for a freelance Minecraft server developer called Lucifer. Visitors read about custom server setups, custom plugins, crossplay networks and server fixes, build a short project brief, and copy the Discord or email contact. Deep crimson page with a glowing block-built floating island.">
+<title>Lucifer | Custom Minecraft server setups and plugins</title>
+<meta name="description" content="Custom Minecraft server setups, plugins, networks and Java + Bedrock crossplay, with 30 days of support after handover.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#26060f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{--bg:#3b0a18;--deep:#26060f;--ink:#ffeee4;--soft:#e9bfb4;--lava:#ff7a3c;--teal:#1d9a8a}
+:root{--bg:#26060f;--panel:#3b0a18;--line:#6b2433;--ink:#ffeee4;--soft:#e9bfb4;--lava:#ff7a3c;--dark:#2b0710}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:23px}
-p{margin:0;max-width:62ch}a{color:inherit}
-.band{padding:clamp(48px,7vw,88px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;background:var(--lava);color:#2b0710;font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ff965f}:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,64px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
+.in{max-width:1160px;margin:auto}.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.lead{margin-top:14px;color:var(--soft);font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid var(--lava);background:var(--lava);color:var(--dark);font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff965f;border-color:#ff965f}
+.btn.alt{background:rgba(38,6,15,.55);border-color:#ffd9c8;color:var(--ink)}.btn.alt:hover{background:#4d1220}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-<style>
-.hero{background:linear-gradient(#4d0d1e,#7d1c26);padding:0 max(5vw,16px)}
-nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px 0}
-nav b{font:700 21px "Chakra Petch",sans-serif;margin-right:auto}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding:16px 0 40px}
-.top p{margin:20px 0 28px;color:#ffdccf;font-size:18px}
-#isle{width:100%;display:block}
-@media(max-width:680px){.top{grid-template-columns:minmax(0,1fr)}#isle{max-height:350px}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 max(5vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;min-height:64px}
+.bar b{font:700 22px "Chakra Petch",sans-serif;margin-right:auto}
+.bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.bar a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{position:relative;min-height:min(820px,calc(100svh - 64px));display:flex;align-items:center;padding:56px max(5vw,16px);background:linear-gradient(#6d3038,#d9774a 62%,#5a1f22);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#scene.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,6,15,.84),rgba(38,6,15,.7) 22%,rgba(38,6,15,.42) 42%,rgba(38,6,15,.14) 58%,rgba(38,6,15,0) 74%),linear-gradient(0deg,#26060f,rgba(38,6,15,0) 16%)}
+.hero .in{position:relative;z-index:1;width:100%;margin:0 auto}.hero .txt{max-width:540px}
+.hero p{margin:20px 0 30px;font-size:19px;color:#ffe3d6}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding:40px 0;border-bottom:1px solid var(--line)}
+.inc strong{display:block;font:700 21px/1.2 "Chakra Petch",sans-serif;margin-bottom:6px}.inc span{color:var(--soft);font-size:16px}
+
+.svc{margin-top:44px}.svc>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 56px;padding:30px 0;border-top:1px solid var(--line)}
+.svc p{margin-top:8px;color:var(--soft)}
+.svc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;align-content:start}
+.svc li{padding-left:22px;position:relative}.svc li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;background:var(--lava)}
+
+#process{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px}
+.steps li{padding:24px 22px 28px;background:#5a1323}.steps li:nth-child(2){background:#74202a}.steps li:nth-child(3){background:#963328}.steps li:nth-child(4){background:var(--lava);color:var(--dark)}
+.steps p{margin-top:8px;font-size:16px}
+
+#demo{background:#125e53}#demo .in{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:32px 56px;align-items:center}#demo .lead{color:#dcfff6}
+
+.form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;margin-top:36px}
+fieldset{border:0;padding:0;margin:0 0 28px}legend,.lab{font-weight:600;padding:0;margin-bottom:12px;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative;display:flex}
+.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{min-height:44px;padding:9px 16px;background:#4d1220;display:flex;align-items:center}
+.opts input:hover+span{background:#651a2b}.opts input:checked+span{background:var(--lava);color:var(--dark);font-weight:600}.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#note{width:100%;min-height:104px;padding:12px;background:#4d1220;color:var(--ink);border:1px solid #a85b5b;font:16px/1.5 Figtree,sans-serif;resize:vertical}#note::placeholder{color:#dcaea6}
+.out{background:var(--ink);color:#32101a;padding:28px;align-self:start;position:sticky;top:88px}#msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 24px}
+
+#contact{background:var(--panel)}.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+.who strong{display:block;font:700 clamp(20px,2.6vw,28px)/1.2 "Chakra Petch",sans-serif;overflow-wrap:anywhere;margin:2px 0 16px}
+footer{padding:28px max(5vw,16px);font-size:15px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(max-width:860px){.inc,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.form,#demo .in{grid-template-columns:minmax(0,1fr)}.out{position:static}.svc>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{align-items:flex-start;min-height:780px;padding-top:36px}.hero::after{background:linear-gradient(180deg,rgba(38,6,15,.9),rgba(38,6,15,.66) 46%,rgba(38,6,15,0) 66%),linear-gradient(0deg,#26060f,rgba(38,6,15,0) 12%)}.bar .in{gap:0 18px}.bar .x{display:none}}
+@media(max-width:460px){.steps,.who,.svc ul{grid-template-columns:minmax(0,1fr)}.inc{gap:24px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<header class="hero"><div class="in">
-<nav><b>Lucifer</b><a href="#services">Services</a><a href="#demo">Test server</a><a href="#brief">Get a quote</a></nav>
-<div class="top"><div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div class="bar"><nav class="in" aria-label="Main"><b>Lucifer</b><a href="#services">Services</a><a class="x" href="#process">Process</a><a class="x" href="#demo">Test server</a><a href="#brief">Get a quote</a></nav></div>
+
+<header class="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="in"><div class="txt">
 <h1>Custom Minecraft setups and plugins</h1>
 <p>Tell me the server you have in mind. I build the setup around it, make plugins for the features you cannot find, and connect Java and Bedrock players.</p>
-<a class="btn" href="#brief">Plan your server</a></div>
-<svg id="isle" viewBox="0 0 640 540" role="img" aria-label="A floating island made of blocks, with a stone keep, teal trees and lava pouring off the edge"></svg>
+<div class="acts"><a class="btn" href="#brief">Plan your server</a><a class="btn alt" href="#services">See what I build</a></div>
 </div></div></header>
 
-<style>
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;margin-top:36px}
-.svc p{margin:10px 0 14px;color:var(--soft)}
-.svc ul{margin:0;padding:0;list-style:none}.svc li{padding:9px 0 9px 24px;position:relative}
-.svc li::before{content:"";position:absolute;left:0;top:17px;width:11px;height:11px;background:var(--lava)}
-@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
-</style>
+<div style="padding:0 max(5vw,16px)"><div class="in inc">
+<div><strong>Price agreed first</strong><span>Work starts after you approve a written quote.</span></div>
+<div><strong>2 revision rounds</strong><span>Included for the features we agree on.</span></div>
+<div><strong>30 days of support</strong><span>Bug fixes and config help after handover.</span></div>
+<div><strong>No leaked plugins</strong><span>I do not install pirated resources.</span></div>
+</div></div>
+
 <section class="band" id="services"><div class="in"><h2>What I can build for you</h2><div class="svc">
-<div><h3>Custom server setups</h3><p>SMP, Lifesteal, Survival or your own game mode, built from your idea.</p><ul><li>Your own rules, items and progression</li><li>Menus, crates and shops in your style</li><li>Economy, homes and land claims</li><li>Balanced for the players you expect</li></ul></div>
-<div><h3>Custom plugins</h3><p>When no ready-made plugin does what your server needs.</p><ul><li>New commands, menus and game features</li><li>Events, rewards and player stats</li><li>Settings you can change in a config file</li><li>Made to work with the plugins you already run</li></ul></div>
-<div><h3>Networks and crossplay</h3><p>Several servers behind one address, open to both editions.</p><ul><li>Lobby and game servers linked by proxy</li><li>Java and Bedrock on the same server</li><li>Shared ranks across servers</li><li>Moving between servers in game</li></ul></div>
-<div><h3>Plugins, ranks and lag</h3><p>For a server that already exists and needs to work better.</p><ul><li>Plugin setup and conflict fixes</li><li>Ranks, prefixes and permissions</li><li>Lag diagnosis and tuning</li><li>Config and message clean-up</li></ul></div>
+<div><div><h3>Custom server setups</h3><p>SMP, Lifesteal, Survival or your own game mode, built from your idea.</p></div><ul><li>Your own rules, items and progression</li><li>Menus, crates and shops in your style</li><li>Economy, homes and land claims</li><li>Balanced for the players you expect</li></ul></div>
+<div><div><h3>Custom plugins</h3><p>When no ready-made plugin does what your server needs.</p></div><ul><li>New commands, menus and game features</li><li>Events, rewards and player stats</li><li>Settings you can change in a config file</li><li>Made to work with the plugins you already run</li></ul></div>
+<div><div><h3>Networks and crossplay</h3><p>Several servers behind one address, open to both editions.</p></div><ul><li>Lobby and game servers linked by proxy</li><li>Java and Bedrock on the same server</li><li>Shared ranks across servers</li><li>Moving between servers in game</li></ul></div>
+<div><div><h3>Plugins, ranks and lag</h3><p>For a server that already exists and needs to work better.</p></div><ul><li>Plugin setup and conflict fixes</li><li>Ranks, prefixes and permissions</li><li>Lag diagnosis and tuning</li><li>Config and message clean-up</li></ul></div>
 </div></div></section>
 
-<style>
-#demo{background:#167567}#demo .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-#demo p{margin-top:14px;color:#e2fff8}.ip{background:#0b3d37;padding:26px}.ip b{display:block;font:700 25px/1.2 "Chakra Petch",sans-serif;margin-bottom:8px}.ip .btn{margin-top:20px}
-@media(max-width:680px){#demo .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="demo"><div class="in"><div><h2>Join my test server before you decide</h2>
-<p>Walk around, open the menus and try the commands yourself. It is the quickest way to judge my work.</p></div>
-<div class="ip"><b>IP on request</b><span>Message me on Discord and I will send you the address.</span><br><button class="btn" id="c1" data-copy="lucifer__001_">Copy Discord username</button></div></div></section>
-
-<style>
-.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.steps li{padding:22px 20px 24px;background:#5a1323}.steps li:nth-child(2){background:#74202a}.steps li:nth-child(3){background:#963328}.steps li:nth-child(4){background:var(--lava);color:#2b0710}
-.steps p{margin-top:8px;font-size:16px}
-@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band"><div class="in"><h2>How a project runs</h2><ol class="steps">
+<section class="band" id="process"><div class="in"><h2>How a project runs</h2><ol class="steps">
 <li><h3>Brief</h3><p>You tell me the game mode, version and features.</p></li>
 <li><h3>Quote</h3><p>We agree on price, scope and deadline before work starts.</p></li>
 <li><h3>Build</h3><p>I set it up and you test it as it takes shape.</p></li>
 <li><h3>Handover</h3><p>You get the finished server and I show you how to run it.</p></li>
 </ol></div></section>
 
-<style>
-#brief{background:var(--deep)}.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:32px}
-fieldset{border:0;padding:0;margin:0 0 24px}legend,.lab{font-weight:600;padding:0;margin-bottom:10px;display:block}
-.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative;display:flex}
-.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts span{min-height:44px;padding:9px 15px;background:#4d1220;display:flex;align-items:center}
-.opts input:checked+span{background:var(--lava);color:#2b0710;font-weight:600}.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-#note{width:100%;min-height:92px;padding:12px;background:#4d1220;color:var(--ink);border:1px solid #a85b5b;font:16px/1.5 Figtree,sans-serif;resize:vertical}#note::placeholder{color:#dcaea6}
-.out{background:var(--ink);color:#32101a;padding:24px;align-self:start}#msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px}
-@media(max-width:680px){.form{grid-template-columns:minmax(0,1fr);gap:12px}}
-</style>
-<section class="band" id="brief"><div class="in"><h2>Plan your server</h2><p style="margin-top:12px;color:var(--soft)">Pick what you need, copy the message and send it to me on Discord.</p>
+<section class="band" id="demo"><div class="in"><div><h2>Join my test server before you decide</h2>
+<p class="lead">Walk around, open the menus and try the commands yourself. Message me on Discord and I will send you the address.</p></div>
+<button class="btn" data-copy="lucifer__001_">Copy Discord username</button></div></section>
+
+<section class="band" id="brief"><div class="in"><h2>Plan your server</h2><p class="lead">Pick what you need, copy the message and send it to me on Discord.</p>
 <div class="form"><div>
 <fieldset><legend>What you need</legend><div class="opts" id="types"></div></fieldset>
 <fieldset><legend>Features</legend><div class="opts" id="feats"></div></fieldset>
 <label class="lab" for="note">Anything else</label><textarea id="note" placeholder="Your idea, version, budget, deadline"></textarea></div>
-<div class="out"><h3>Your message</h3><div id="msg"></div><button class="btn" id="c2">Copy message</button></div></div></div></section>
+<div class="out"><h3>Your message</h3><div id="msg"></div><button class="btn" id="copymsg">Copy message</button></div></div></div></section>
 
-<style>
-#contact{background:var(--lava);color:#2b0710}.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}
-.who strong{display:block;font:700 clamp(21px,3vw,30px)/1.2 "Chakra Petch",sans-serif;overflow-wrap:anywhere;margin:2px 0 14px}.who .btn{background:#2b0710;color:#fff}.who .btn:hover{background:#51101f}
-@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--deep);padding:24px max(5vw,16px);font-size:15px;color:var(--soft)}
-</style>
 <section class="band" id="contact"><div class="in"><h2>Talk to me</h2><div class="who">
-<div>Discord<strong>lucifer__001_</strong><button class="btn" id="c3" data-copy="lucifer__001_">Copy username</button></div>
-<div>Email<strong>lucifer4760@gmail.com</strong><button class="btn" id="c4" data-copy="lucifer4760@gmail.com">Copy email</button></div></div></div></section>
-<footer><div class="in">Independent server setup service. Not affiliated with or endorsed by Mojang or Microsoft. <a href="/terms.html">Terms and conditions</a></div></footer>
+<div>Discord<strong>lucifer__001_</strong><button class="btn" data-copy="lucifer__001_">Copy username</button></div>
+<div>Email<strong>lucifer4760@gmail.com</strong><button class="btn" data-copy="lucifer4760@gmail.com">Copy email</button></div></div></div></section>
+<footer><div class="in"><span>Independent server setup service. Not affiliated with or endorsed by Mojang or Microsoft.</span><a href="/terms.html">Terms and conditions</a></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
-// island
-const C={g:['#2bb39e','#167567','#0f5a50'],r:['#8f3140','#6a1e2e','#4b1220'],s:['#d9b3a6','#a87770','#7d4f50'],l:['#ffd36b','#ff8a3c','#f4602a'],t:['#5a2733','#421a25','#31111b'],w:['#ffe39a','#ffc255','#ff9e3d']};
-const B=[],add=(x,y,z,c)=>B.push([x,y,z,c]),W=27,H=14,V=28;
-for(let x=0;x<9;x++)for(let y=0;y<9;y++){const d=Math.hypot(x-4,y-4);if(d>4.7)continue;
- const lava=y===6&&x>3;add(x,y,0,lava?'l':'g');
- const n=Math.round(5.2-d*1.05+((x*7+y*5)%3)*.5);for(let k=1;k<=n;k++)add(x,y,-k,'r')}
-for(let k=1;k<5;k++)add(8,6,-k,'l');
-for(let x=2;x<5;x++)for(let y=2;y<5;y++)for(let z=1;z<6;z++)add(x,y,z,(z===3&&((x===4&&y===3)||(y===4&&x===3)))?'w':'s');
-for(const[x,y]of[[2,2],[4,2],[2,4],[4,4]])add(x,y,6,'s');
-for(const[x,y,h]of[[7,2,3],[1,6,2]]){for(let z=1;z<=h;z++)add(x,y,z,'t');
- for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)add(x+a,y+b,h+1,'g');add(x,y,h+2,'g')}
-B.sort((a,b)=>a[0]+a[1]+a[2]-b[0]-b[1]-b[2]||a[2]-b[2]);
-const has=new Set(B.map(b=>b.slice(0,3).join()));
-const poly=(p,f)=>`<polygon points="${p.map(q=>q.join()).join(' ')}" fill="${f}" stroke="${f}" stroke-width=".6"/>`;
-let s='<circle cx="410" cy="210" r="190" fill="#a83a2e"/><circle cx="410" cy="210" r="135" fill="#cf5533"/>';
-for(const[x,y,z,c]of B){const X=320+(x-y)*W,Y=190+(x+y)*H-z*V,k=C[c];
- if(!has.has([x,y,z+1].join()))s+=poly([[X,Y],[X+W,Y+H],[X,Y+2*H],[X-W,Y+H]],k[0]);
- if(!has.has([x,y+1,z].join()))s+=poly([[X-W,Y+H],[X,Y+2*H],[X,Y+2*H+V],[X-W,Y+H+V]],k[1]);
- if(!has.has([x+1,y,z].join()))s+=poly([[X+W,Y+H],[X,Y+2*H],[X,Y+2*H+V],[X+W,Y+H+V]],k[2])}
-$('isle').innerHTML=s;
-// brief
-const T=['SMP','Lifesteal','Survival','Network','Custom game mode','Custom plugin','Fix my existing server'],Q={'Custom game mode':'I want a Minecraft server with a custom game mode.','Custom plugin':'I need a custom plugin for my Minecraft server.','Fix my existing server':'I need help with my existing Minecraft server.'},F=['Java + Bedrock crossplay','Ranks and permissions','Economy and shops','Crates','Land claims','Custom menus','Lag fix'];
-$('types').innerHTML=T.map((t,i)=>`<label><input type="radio" name="type" id="t${i}" value="${t}"${i===1?' checked':''}><span>${t}</span></label>`).join('');
-$('feats').innerHTML=F.map((t,i)=>`<label><input type="checkbox" id="f${i}" value="${t}"${i<2?' checked':''}><span>${t}</span></label>`).join('');
-const boxes=[...document.querySelectorAll('#brief input')];
-const draw=()=>{const t=boxes.find(b=>b.type==='radio'&&b.checked).value,f=boxes.filter(b=>b.type==='checkbox'&&b.checked).map(b=>b.value),n=$('note').value.trim();
- $('msg').textContent=`Hi Lucifer! ${Q[t]||`I want a ${t} Minecraft server.`}${f.length?`\n\nFeatures: ${f.join(', ')}`:''}${n?`\n\nDetails: ${n}`:''}\n\nCan you send me a quote?`};
-$('brief').addEventListener('input',draw);
-const state=()=>({on:boxes.filter(b=>b.checked).map(b=>b.id),n:$('note').value});
-const start=d=>{if(d&&Array.isArray(d.on)){boxes.forEach(b=>b.checked=d.on.includes(b.id));if(!boxes.some(b=>b.type==='radio'&&b.checked))$('t1').checked=true;$('note').value=d.n||''}draw()};
-draw();const hot=window.claude?.hot;hot?.snapshot?.(state);hot?.ready?hot.ready(start):start(hot?.data);
+const T=['SMP','Lifesteal','Survival','Network','Custom game mode','Custom plugin','Fix my existing server'];
+const Q={'Custom game mode':'I want a Minecraft server with a custom game mode.','Custom plugin':'I need a custom plugin for my Minecraft server.','Fix my existing server':'I need help with my existing Minecraft server.'};
+const F=['Java + Bedrock crossplay','Ranks and permissions','Economy and shops','Crates','Land claims','Custom menus','Lag fix'];
+const opt=(t,i,k,n)=>'<label><input type="'+k+'" name="'+n+'" value="'+t+'"'+((k==='radio'?i===0:i<2)?' checked':'')+'><span>'+t+'</span></label>';
+$('types').innerHTML=T.map((t,i)=>opt(t,i,'radio','type')).join('');
+$('feats').innerHTML=F.map((t,i)=>opt(t,i,'checkbox','feat')).join('');
+const draw=()=>{const on=[...document.querySelectorAll('#brief input:checked')],t=on.find(b=>b.type==='radio').value,f=on.filter(b=>b.type==='checkbox').map(b=>b.value),n=$('note').value.trim();
+ $('msg').textContent='Hi Lucifer! '+(Q[t]||'I want '+(t==='SMP'?'an ':'a ')+t+' Minecraft server.')+(f.length?'\n\nFeatures: '+f.join(', '):'')+(n?'\n\nDetails: '+n:'')+'\n\nCan you send me a quote?'};
+$('brief').addEventListener('input',draw);draw();
 document.querySelectorAll('button').forEach(b=>{const was=b.textContent;b.addEventListener('click',async()=>{
- const v=b.dataset.copy||$('msg').textContent;
- try{if(navigator.clipboard)await navigator.clipboard.writeText(v);else{const a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw 0}b.textContent='Copied'}catch{b.textContent='Select the text to copy'}
+ try{await navigator.clipboard.writeText(b.dataset.copy||$('msg').textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}
  setTimeout(()=>b.textContent=was,1800)})});
 }
-</script></body></html>
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {Water} from 'three/addons/objects/Water.js';
+const cv=document.getElementById('scene'),hero=cv.parentElement,small=innerWidth<700;
+const R=new THREE.WebGLRenderer({canvas:cv,powerPreference:'high-performance'});
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.98;
+const S=new THREE.Scene(),sunDir=new THREE.Vector3(.84,.4,.36).normalize();
+
+// noise
+const rnd=(x,y,s)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(s+7,1274126177);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const mod=(a,p)=>p?((a%p)+p)%p:a,mix=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const noise=(x,y,s,p)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const a=mod(i,p),b=mod(i+1,p),c=mod(j,p),d=mod(j+1,p);return mix(mix(rnd(a,c,s),rnd(b,c,s),u),mix(rnd(a,d,s),rnd(b,d,s),u),v)};
+const fbm=(x,y,s,o,p)=>{let r=0,a=.5,t=0;for(let i=0;i<o;i++){r+=a*noise(x,y,s+i,p);t+=a;a*=.5;x*=2;y*=2;p=p?p*2:0}return r/t};
+
+// procedural texture + normal map + roughness, one tile covers 4 blocks
+const N=256;
+const tex=(fn,str,extra)=>{const h=new Float32Array(N*N),c=new Uint8ClampedArray(N*N*4),n=new Uint8ClampedArray(N*N*4),r=new Uint8ClampedArray(N*N*4);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,o=fn(x/N*4,y/N*4);h[i]=o[0];c.set([o[1],o[2],o[3],o[5]??255],i*4);r.set([0,o[4]*255,0,255],i*4)}
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,dx=(h[y*N+(x+1)%N]-h[y*N+(x+N-1)%N])*str,dy=(h[((y+1)%N)*N+x]-h[((y+N-1)%N)*N+x])*str,l=Math.hypot(dx,dy,1);n.set([(-dx/l*.5+.5)*255,(-dy/l*.5+.5)*255,(1/l*.5+.5)*255,255],i*4)}
+ const mk=(d,srgb)=>{const t=new THREE.DataTexture(d,N,N);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
+ return new THREE.MeshStandardMaterial({map:mk(c,1),normalMap:mk(n),roughnessMap:mk(r),vertexColors:true,...extra})};
+const ramp=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
+const edge=(u,v,w)=>{const a=u-Math.floor(u),b=v-Math.floor(v);return cl(Math.min(a,1-a,b,1-b)/w)};
+const M={
+ grass:tex((u,v)=>{const a=fbm(u*8,v*8,1,4,32),b=fbm(u*2,v*2,9,3,8);return[a*.7,...ramp([52,62,22],[118,122,48],cl(a*.9+b*.5-.2)),.95]},5),
+ dirt:tex((u,v)=>{const a=fbm(u*5,v*5,2,5,20),p=cl((noise(u*7,v*7,22,28)-.72)*6);return[a*.8+p*.5,...ramp(ramp([58,38,26],[124,88,60],a),[140,124,108],p),.95]},7),
+ rock:tex((u,v)=>{const a=fbm(u*2,v*5,3,5,8),b=Math.abs(fbm(u*3,v*3,33,4,12)-.5)*2,k=cl(b*5);return[a*.9+k*.5,...ramp([62,54,52],[158,142,130],cl(a*1.1-.1)*(.55+.45*k)),.88]},8),
+ brick:tex((u,v)=>{const q=Math.floor(v*2),x=u+(q%2)*.5,id=rnd(mod(Math.floor(x),4),q,5),e=edge(x,v*2,.07),a=fbm(u*7,v*7,6,4,28);return[e*.9+a*.5,...ramp([66,56,50],ramp([136,120,106],[186,166,146],id),e*(.45+a*.75)),.9-e*.12]},7),
+ plank:tex((u,v)=>{const q=Math.floor(v*3),id=rnd(0,q,8),e=edge(u*.5+id,v*3,.06),a=fbm(u*2,v*24,10+q%5,4,8);return[e*.7+a*.35,...ramp([40,24,16],ramp([104,66,40],[138,90,54],id),e*(.45+a*.75)),.78]},5),
+ bark:tex((u,v)=>{const a=fbm(u*9,v*2,12,4,36);return[a,...ramp([34,23,18],[112,82,60],a),.95]},9),
+ plaster:tex((u,v)=>{const a=fbm(u*4,v*4,13,5,16),s=cl((fbm(u,v,14,3,4)-.5)*3);return[a*.5,...ramp(ramp([196,172,140],[232,212,180],a),[150,116,88],s*.7),.92]},4),
+ sand:tex((u,v)=>{const a=fbm(u*6,v*6,15,5,24);return[a*.5,...ramp([150,118,82],[214,182,136],a),.96]},4),
+ leaf:tex((u,v)=>{const a=noise(u*10,v*10,16,40),b=noise(u*20,v*20,17,80),k=a*.6+b*.4;return[k,...ramp([30,56,18],[116,146,52],k),.7,k>.36?255:0]},6,{alphaTest:.5,side:THREE.DoubleSide,emissive:0x5a5a10,emissiveIntensity:.16}),
+ glow:new THREE.MeshStandardMaterial({color:0x2a1408,emissive:0xff9a3a,emissiveIntensity:3.2,roughness:.3})
+};
+
+// world
+const X0=-52,X1=56,Z0=-74,Z1=22,G=new Map(),key=(x,y,z)=>(x+200)*1e6+(y+100)*1e3+z+200;
+const HT=new Map(),hgt=(x,z)=>{const k=key(x,0,z);let h=HT.get(k);if(h!==undefined)return h;
+ const d=Math.hypot(x-13,(z+8)*1.05);h=8.5*Math.exp(-d*d/330)+(fbm(x*.07,z*.07,40,4)-.5)*9+.6;
+ h-=6.5*cl((-x+2)/16)*cl((z+34)/16);h-=5*cl((z-5)/10);
+ const far=cl((-z-34)/30);h+=far*(4+fbm(x*.05,z*.05,50,4)*26);
+ if(Math.abs(x-13)<8&&Math.abs(z+8)<8)h=8;
+ else if(Math.abs(x-13)<2&&z>=0&&z<9)h=Math.max(2,8-Math.floor(z*.75));
+ h=Math.round(h);HT.set(k,h);return h};
+const put=(x,y,z,m)=>G.set(key(x,y,z),m),solid=(x,y,z)=>G.has(key(x,y,z))||y<=hgt(x,z);
+const box=(a,b,c,d,e,f,m)=>{for(let x=a;x<=d;x++)for(let y=b;y<=e;y++)for(let z=c;z<=f;z++)put(x,y,z,m)};
+const tower=(x,z,r,y,h)=>{box(x-r,y,z-r,x+r,y+h,z+r,'brick');box(x-r-1,y+h+1,z-r-1,x+r+1,y+h+1,z+r+1,'brick');
+ for(let a=-r-1;a<=r+1;a++)for(let b=-r-1;b<=r+1;b++)if(Math.max(Math.abs(a),Math.abs(b))===r+1&&(a+b+20)%2===0)put(x+a,y+h+2,z+b,'brick')};
+const roof=(a,c,d,f,y,m)=>{while(a<=d&&c<=f){box(a,y,c,d,y,f,m);a++;c++;d--;f--;y++}};
+// keep
+for(let i=-6;i<=6;i++)for(let y=9;y<=13;y++)for(const s of[-6,6]){put(13+i,y,-8+s,'brick');put(13+s,y,-8+i,'brick')}
+for(let i=-6;i<=6;i+=2)for(const s of[-6,6]){put(13+i,14,-8+s,'brick');put(13+s,14,-8+i,'brick')}
+for(const a of[-6,6])for(const b of[-6,6])tower(13+a,-8+b,1,9,8);
+box(10,9,-11,16,23,-5,'brick');box(9,24,-12,17,24,-4,'brick');roof(9,-12,17,-4,25,'plank');
+for(let x=12;x<=14;x++)for(let y=9;y<=11;y++)G.delete(key(x,y,-2));
+for(const[x,y,z]of[[11,18,-5],[15,18,-5],[13,21,-5],[13,16,-5],[16,18,-7],[16,21,-9],[16,16,-10],[10,18,-7],[10,21,-9],[7,15,-1],[19,15,-1],[20,15,-2],[11,12,-1],[15,12,-1]])put(x,y,z,'glow');
+box(12,9,-5,14,11,-5,'plank');
+// houses
+const house=(x,z,w,d)=>{let y=-9;for(let i=0;i<w;i++)for(let j=0;j<d;j++)y=Math.max(y,hgt(x+i,z+j));
+ for(let i=0;i<w;i++)for(let j=0;j<d;j++){for(let k=hgt(x+i,z+j)+1;k<=y;k++)put(x+i,k,z+j,'brick');
+  if(i===0||j===0||i===w-1||j===d-1)for(let k=1;k<=4;k++)put(x+i,y+k,z+j,((i===0||i===w-1)&&(j===0||j===d-1))||k===4?'plank':k===1?'brick':'plaster')}
+ put(x+1,y+3,z+d-1,'glow');put(x+w-2,y+3,z+d-1,'glow');put(x+w-1,y+3,z+(d>>1),'glow');put(x,y+3,z+(d>>1),'glow');
+ for(let k=0;k*2<=d+1;k++)box(x-1,y+5+k,z-1+k,x+w,y+5+k,z+d-k,'plank');box(x+1,y+6,z+1,x+1,y+7+(d>>1),z+1,'brick')};
+house(23,1,6,5);house(1,-12,5,5);house(28,-12,6,6);
+// trees
+const tree=(x,z,t)=>{const y=hgt(x,z);if(y<2||G.has(key(x,y+1,z)))return;for(let k=1;k<=t;k++)put(x,y+k,z,'bark');
+ for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)for(let c=-2;c<=3;c++)if(Math.hypot(a,b,c*1.15)+rnd(x+a*3+c,z+b*5,60)*1.1<3.35&&!G.has(key(x+a,y+t+c,z+b)))put(x+a,y+t+c,z+b,'leaf')};
+for(const[x,z,t]of[[3,-2,5],[21,7,5],[33,-3,6],[-3,-18,6],[24,-20,7],[5,-22,6],[35,5,5],[-10,-30,6],[16,-26,6],[40,-14,6],[31,-25,7],[-20,-38,6],[0,-34,6],[10,-36,6],[44,-4,6],[-6,-26,5],[39,-30,6]])tree(x,z,t);
+
+// faces with baked ambient occlusion
+const D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],geo={};
+const face=(x,y,z,d,m)=>{const n=D[d],ax=n[0]?0:n[1]?1:2,u=(ax+1)%3,v=(ax+2)%3,g=geo[m]??={p:[],n:[],t:[],c:[],i:[]},b=g.p.length/3,P=[x,y,z],ao=[],tn=.84+rnd(x*7+y,z*5+d*0,70)*.24;
+ for(const[a,c]of[[0,0],[1,0],[1,1],[0,1]]){const q=[x,y,z];q[ax]+=n[ax]>0?1:0;q[u]+=a;q[v]+=c;g.p.push(...q);g.n.push(...n);
+  g.t.push((ax===0?q[2]:q[0])/4,(ax===1?q[2]:q[1])/4);
+  const o=[P[0]+n[0],P[1]+n[1],P[2]+n[2]],A=[...o],B=[...o],C=[...o];A[u]+=a*2-1;B[v]+=c*2-1;C[u]+=a*2-1;C[v]+=c*2-1;
+  const s1=solid(...A),s2=solid(...B),k=s1&&s2?0:3-s1-s2-solid(...C),l=[.34,.55,.78,1][k]*tn;ao.push(k);g.c.push(l,l*.99,l*.97)}
+ const f=ao[0]+ao[2]<ao[1]+ao[3]?[1,2,3,1,3,0]:[0,1,2,0,2,3];if(n[ax]<0)f.reverse();g.i.push(...f.map(k=>k+b))};
+for(let x=X0;x<X1;x++)for(let z=Z0;z<Z1;z++){const h=hgt(x,z);if(h<-5)continue;
+ const path=Math.abs(x-13)<2&&z>=-1&&z<9;
+ if(!G.has(key(x,h+1,z))||G.get(key(x,h+1,z))==='leaf')face(x,h,z,2,path?'brick':h<2?'sand':h>14+rnd(x,z,71)*6?'rock':'grass');
+ for(const d of[0,1,4,5]){const l=hgt(x+D[d][0],z+D[d][2]);for(let y=h;y>l&&y>-5;y--)if(!G.has(key(x+D[d][0],y,z+D[d][2])))face(x,y,z,d,path?'brick':h<2?'sand':y>h-2&&h<15?'dirt':'rock')}}
+for(const[k,m]of G){const x=Math.floor(k/1e6)-200,y=Math.floor(k%1e6/1e3)-100,z=k%1e3-200;if(y<=hgt(x,z))continue;
+ for(let d=0;d<6;d++){const a=x+D[d][0],b=y+D[d][1],c=z+D[d][2],o=G.get(key(a,b,c));if(b<=hgt(a,c)||(o&&(o!=='leaf'||(m==='leaf'&&d%2))))continue;face(x,y,z,d,m)}}
+for(const m in geo){const g=geo[m],b=new THREE.BufferGeometry(),f=(a,n)=>new THREE.Float32BufferAttribute(a,n);
+ b.setAttribute('position',f(g.p,3));b.setAttribute('normal',f(g.n,3));b.setAttribute('uv',f(g.t,2));b.setAttribute('color',f(g.c,3));b.setIndex(g.i);
+ const o=new THREE.Mesh(b,M[m]);o.castShadow=o.receiveShadow=true;S.add(o)}
+
+// grass blades
+{const p=[],n=[],c=[];for(let i=0;i<7;i++){const a=i*2.4,r=.06+rnd(i,1,80)*.2,x=Math.cos(a)*r,z=Math.sin(a)*r,h=.28+rnd(i,2,80)*.34,w=.028,l=.12*(rnd(i,3,80)+.4);
+  p.push(x-Math.sin(a)*w,0,z+Math.cos(a)*w,x+Math.sin(a)*w,0,z-Math.cos(a)*w,x+Math.cos(a)*l,h,z+Math.sin(a)*l);n.push(0,1,0,0,1,0,0,1,0);c.push(.35,.38,.3,.35,.38,.3,1.15,1.1,.85)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+ const at=[];for(let x=-30;x<46;x++)for(let z=-34;z<Z1;z++){const h=hgt(x,z);if(h<2||h>14||G.has(key(x,h+1,z))||(Math.abs(x-13)<2&&z>=-1&&z<9))continue;
+  const q=small?2:5;for(let i=0;i<q;i++)if(rnd(x*9+i,z,81)<.45+fbm(x*.2,z*.2,82,2)*.7)at.push([x+rnd(x,z*9+i,83),h+1,z+rnd(x+i,z*7,84),i])}
+ const o=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.8}),at.length),m=new THREE.Object3D(),k=new THREE.Color();
+ at.forEach((a,i)=>{m.position.set(a[0],a[1],a[2]);m.rotation.y=i*1.7;m.scale.setScalar(.75+rnd(i,1,85)*.8);m.updateMatrix();o.setMatrixAt(i,m.matrix);o.setColorAt(i,k.setRGB(.24+rnd(i,2,85)*.16,.27+rnd(i,3,85)*.08,.07))});o.receiveShadow=true;S.add(o)}
+
+// sky, light, fog
+const sky=new THREE.Mesh(new THREE.SphereGeometry(400,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{s:{value:sunDir}},
+ vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:['varying vec3 d;uniform vec3 s;',
+ 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+ 'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+ 'float b(vec2 p){float r=0.,a=.5;for(int i=0;i<5;i++){r+=a*n(p);p*=2.03;a*=.5;}return r;}',
+ 'void main(){vec3 v=normalize(d);float y=max(v.y,0.),k=max(dot(v,s),0.);',
+ 'vec3 c=mix(vec3(1.,.56,.34),vec3(.50,.38,.46),smoothstep(0.,.28,y));c=mix(c,vec3(.14,.19,.36),smoothstep(.2,.85,y));',
+ 'c+=vec3(1.,.55,.22)*(pow(k,6.)*.35+pow(k,60.)*.9)+vec3(1.,.8,.5)*smoothstep(.9993,.9997,k)*14.;',
+ 'float q=smoothstep(.48,.8,b(v.xz/(v.y+.16)*1.3+3.))*smoothstep(.02,.16,v.y);c=mix(c,mix(vec3(.50,.25,.26),vec3(1.5,.78,.42),pow(k,3.)*.8+.2),q*.75);',
+ 'gl_FragColor=vec4(c,1.);}'].join('\n')}));
+S.add(sky);
+{const e=new THREE.Scene();e.add(sky.clone());S.environment=new THREE.PMREMGenerator(R).fromScene(e,0,1,1000).texture;S.environmentIntensity=.55}
+S.fog=new THREE.FogExp2(0xc99a86,.0075);
+const sun=new THREE.DirectionalLight(0xffb473,6);sun.position.copy(sunDir).multiplyScalar(90).add(new THREE.Vector3(10,4,-10));sun.target.position.set(10,4,-10);
+sun.castShadow=true;sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);Object.assign(sun.shadow.camera,{left:-50,right:50,top:42,bottom:-42,near:1,far:190});sun.shadow.bias=-.0004;sun.shadow.normalBias=.05;sun.shadow.radius=3.5;
+S.add(sun,sun.target,new THREE.HemisphereLight(0x8fa4d8,0x4a3026,.9));
+for(const[x,y,z,i]of[[13,11,0,16],[26,8,8,14]]){const l=new THREE.PointLight(0xff8a35,i,16,2);l.position.set(x,y,z);S.add(l)}
+
+// reflecting water
+const wn=tex((u,v)=>[fbm(u*3,v*3,90,4,12),0,0,0,0],9).normalMap;
+const water=new Water(new THREE.PlaneGeometry(900,900),{textureWidth:small?256:640,textureHeight:small?256:640,waterNormals:wn,sunDirection:sunDir,sunColor:0xff9a55,waterColor:0x1c2a2c,distortionScale:1.5,fog:true});
+water.rotation.x=-Math.PI/2;water.position.y=1.45;water.material.uniforms.size.value=3.2;S.add(water);
+
+const cam=new THREE.PerspectiveCamera(34,1,.5,900);
+const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4}),C=new EffectComposer(R,rt);
+C.addPass(new RenderPass(S,cam));C.addPass(new UnrealBloomPass(new THREE.Vector2(4,4),.32,.7,1.05));C.addPass(new OutputPass());
+let dpr=Math.min(devicePixelRatio||1,small?1.25:1.5),tall=false,px=0,cx=0;
+const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;tall=w<700;cam.aspect=w/h;cam.fov=tall?50:34;cam.updateProjectionMatrix();R.setPixelRatio(dpr);R.setSize(w,h,false);C.setPixelRatio(dpr);C.setSize(w,h)};
+const shot=t=>{cx+=(px-cx)*.04;const a=Math.sin(t*.06)*.06+cx*.05;
+ const tx=tall?13:1,ty=tall?31:13.5,r=tall?66:62;cam.position.set(tx+Math.sin(a-.16)*r,tall?14:12+Math.sin(t*.05)*.5,-6+Math.cos(a-.16)*r);cam.lookAt(tx,ty,-6);
+ water.material.uniforms.time.value=t*.35;C.render()};
+size();sun.shadow.autoUpdate=false;sun.shadow.needsUpdate=true;shot(0);cv.classList.add('on');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=true,stop=still,last=0,cnt=0,sum=0;
+new ResizeObserver(()=>{size();shot(last/1000)}).observe(hero);
+if(!still){
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')px=e.clientX/innerWidth*2-1},{passive:true});
+ new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(hero);
+ const loop=n=>{if(stop)return;requestAnimationFrame(loop);if(!on||document.hidden){last=n;return}const dt=n-last;if(dt<30)return;last=n;shot(n/1000);
+  // slow devices: lower the resolution, then hold a still frame
+  if(dt<1000){sum+=dt;if(++cnt===40){const a=sum/cnt;cnt=sum=0;if(a>55){if(dpr>.8){dpr=Math.max(.75,dpr*.65);size()}else if(a>110)stop=true}}}};
+ requestAnimationFrame(loop)}
+</script>
+</body></html>
