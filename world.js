@@ -206,7 +206,7 @@ export async function start(canvas, {calm = false, lay, d: first = 4, onGap = ()
     pic.render(S, cam, sun);
   };
   let last = performance.now(), slow = .016, seen = 0;
-  const loop = now => { requestAnimationFrame(loop); if (document.hidden) { last = now; return; } const real = Math.min(.1, (now - last) / 1000); last = now;
+  const loop = now => { requestAnimationFrame(loop); if (document.hidden || document.documentElement.classList.contains('watching')) { last = now; return; } const real = Math.min(.1, (now - last) / 1000); last = now;
     if (calm) { if (dirty || st.d !== st.to) { dirty = false; frame(0, true); } return; }
     st.t += real; frame(real); if (real < .09 && ++seen > 40) { slow = mix(slow, real, .06); if (slow > .027 && dpr > .75) { dpr = Math.max(.75, dpr * .84); slow = .018; seen = 0; size(); } } };
   size(); addEventListener('resize', size); R.setRenderTarget(pic.main); R.compile(S, cam); frame(0, calm); requestAnimationFrame(loop);

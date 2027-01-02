@@ -90,3 +90,22 @@ all('[data-copy],#copymsg').forEach(b => { const was = b.textContent; let timer;
   const ok = await copy(b.dataset.copy || $('msg').textContent); b.textContent = ok ? 'Copied' : 'Copy by hand'; say(b.textContent); const s = document.querySelector('.stamp'); if (ok && b.id === 'copymsg') s.classList.add('hit');
   clearTimeout(timer); timer = setTimeout(() => { b.textContent = was; s.classList.remove('hit'); }, 2000);
 }); });
+
+/* ---- videos (any link with data-film): nothing is downloaded until it is opened, and the 3D world rests while it plays ---- */
+{
+  const reel = $('reel'), film = $('film'), note = $('filmnote'), root = document.documentElement;
+  const shut = () => history.state?.reel ? history.back() : reel.close(); // so the phone's back button closes the video too
+  all('a[data-film]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !reel.showModal) return;
+    e.preventDefault(); if (reel.open) return;
+    if (film.src !== a.href || film.error) { film.poster = a.dataset.film; film.src = a.href; }
+    note.textContent = a.dataset.note; history.pushState({reel: true}, ''); root.classList.add('watching'); reel.showModal();
+    film.currentTime = 0; film.play().catch(() => {}); // the player's own button is there if the browser refuses
+  }));
+  film.addEventListener('error', () => { note.textContent = 'The video did not load. Close it and try again.'; });
+  reel.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  reel.addEventListener('close', () => { film.pause(); root.classList.remove('watching'); if (history.state?.reel) history.back(); });
+  addEventListener('popstate', () => { if (reel.open) reel.close(); });
+  $('filmshut').addEventListener('click', shut);
+  if (history.state?.reel) history.replaceState(null, '');
+}

@@ -106,8 +106,8 @@
 <section class="stop" id="work" data-label="Work">
   <div class="pin right"><div class="board posts">
     <h2>I built survival for WaffleWars</h2>
-    <p>Join the server and see my work for yourself, or look at my NPCs, holograms and menus in the gallery.</p>
-    <div class="job"><img src="wafflewars.png" width="256" height="256" alt="WaffleWars logo"><div><h3>Server IP</h3><p>wafflewars.in</p><div class="row"><button type="button" class="btn" data-copy="wafflewars.in">Copy IP</button><a class="btn edge" href="gallery.html">Gallery</a></div></div></div>
+    <p>Watch the trailer, join the server, or look at my NPCs, holograms and menus in the gallery.</p>
+    <div class="job"><img src="wafflewars.png" width="256" height="256" alt="WaffleWars logo"><div><h3>Server IP</h3><p>wafflewars.in</p><div class="row"><a class="btn" href="wafflewars-trailer.mp4" data-film="wafflewars-trailer.webp" data-note="WaffleWars trailer">Watch trailer</a><button type="button" class="btn edge" data-copy="wafflewars.in">Copy IP</button><a class="btn edge" href="gallery.html">Gallery</a></div></div></div>
   </div></div>
 </section>
 
@@ -125,6 +125,10 @@
 </main>
 
 <nav class="line" aria-label="Stops on this page"><div class="track" id="track"><i id="here"><svg viewBox="0 0 26 16" aria-hidden="true"><path fill="#ffcb05" d="M0 4h9V0h11v4h3l3 4v5H0z"/><path fill="#14242e" d="M11 3h6v4h-6z"/><circle cx="6" cy="13" r="3" fill="#fff"/><circle cx="19" cy="13" r="3" fill="#fff"/></svg></i></div></nav>
+<dialog id="reel" aria-labelledby="filmnote">
+<video id="film" width="1280" height="720" controls playsinline preload="none"></video>
+<div class="bar"><p id="filmnote">Video</p><button type="button" class="btn go" id="filmshut">Close</button></div>
+</dialog>
 <div class="sr" role="status" id="status"></div>
 <script type="module" src="app.js"></script>
 </body>
